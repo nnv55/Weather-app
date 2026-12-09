@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Погода в любом городе: текущие условия и прогноз на 5 дней. Данные Open-Meteo." />
+  <title>Погода</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>Погода</h1>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card" aria-label="Поиск города">
+      <form id="search-form" novalidate>
+        <label for="city" class="sr-only">Город</label>
+        <div class="search-row">
+          <input id="city" type="text" placeholder="Введите город, например Бишкек" autocomplete="off" maxlength="60" />
+          <button type="submit" id="btn-search" class="btn btn-primary">Найти</button>
+          <button type="button" id="btn-geo" class="btn">Моё местоположение</button>
+        </div>
+        <p id="field-error" class="field-error" role="alert" hidden></p>
+      </form>
+      <div id="alternatives" class="chip-block" hidden>
+        <span class="chip-label">Не тот город?</span>
+        <div id="alternatives-list" class="chips"></div>
+      </div>
+      <div id="recent" class="chip-block" hidden>
+        <span class="chip-label">Недавние:</span>
+        <div id="recent-list" class="chips"></div>
+      </div>
+    </section>
+
+    <div id="status" class="status" role="status" hidden></div>
+
+    <section id="current" class="card" aria-label="Текущая погода" aria-busy="false" hidden>
+      <div class="current-top">
+        <div>
+          <h2 id="place" class="place"></h2>
+          <p id="updated" class="muted"></p>
+        </div>
+        <div class="current-main">
+          <span id="icon" class="icon" aria-hidden="true"></span>
+          <span id="temp" class="temp"></span>
+        </div>
+      </div>
+      <p id="desc" class="desc"></p>
+      <dl class="details">
+        <div><dt>Ощущается как</dt><dd id="feels"></dd></div>
+        <div><dt>Влажность</dt><dd id="humidity"></dd></div>
+        <div><dt>Ветер</dt><dd id="wind"></dd></div>
+        <div><dt>Давление</dt><dd id="pressure"></dd></div>
+      </dl>
+    </section>
+
+    <section id="forecast" class="card" aria-labelledby="forecast-title" hidden>
+      <h2 id="forecast-title" class="section-title">Прогноз на 5 дней</h2>
+      <ul id="forecast-list" class="forecast"></ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Учебный проект · Колледж Алатоо · группа CSC-25</p>
+      <p>Данные: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></p>
+    </div>
+  </footer>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
